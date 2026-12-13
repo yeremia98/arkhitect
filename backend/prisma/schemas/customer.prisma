@@ -1,0 +1,38 @@
+model Customer {
+  id              BigInt    @id @default(autoincrement())
+  customer_code   String    @unique @db.VarChar(50)
+  legal_name      String    @db.VarChar(200)
+  display_name    String?   @db.VarChar(200)
+  customer_type   String    @db.VarChar(30) // CORPORATE / GOVERNMENT / INDIVIDUAL / DEVELOPER
+  tax_id          String?   @db.VarChar(50)
+  registration_no String?   @db.VarChar(100)
+  email           String?   @db.VarChar(150)
+  phone           String?   @db.VarChar(30)
+  country_code    String?   @default("ID") @db.VarChar(20)
+  province_code   String?   @db.VarChar(20)
+  city_code       String?   @db.VarChar(20)
+  village_code    String?   @db.VarChar(20)
+  address         String?   @db.Text
+  billing_address String?   @db.Text
+  status          IsActive  @default(Y)
+
+  // --- FIELD AUDIT MANDATORI ---
+  created_at      DateTime  @default(now())
+  updated_at      DateTime? @updatedAt
+  deleted_at      DateTime?
+  created_by      BigInt
+  updated_by      BigInt?
+  deleted_by      BigInt?
+
+  // --- DEFINISI RELASI AUDIT TRAIL ---
+  creator         User?     @relation("CustomerCreatedBy", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updater         User?     @relation("CustomerUpdatedBy", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deleter         User?     @relation("CustomerDeletedBy", fields: [deleted_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // --- INVERSE RELATIONS PROJECTS ---
+  projects Project[]
+
+  // --- INVERSE RELATIONS PROSPECTS ---
+  prospects Prospect[]
+  @@map("customers")
+}  

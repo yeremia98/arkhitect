@@ -1,0 +1,1 @@
+export const CUSTOMER_CACHE_PATTERN = 'customers:*';

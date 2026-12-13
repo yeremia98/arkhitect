@@ -1,0 +1,49 @@
+model Prospect {
+  id                     BigInt              @id @default(autoincrement())
+  prospect_code          String              @unique @db.VarChar(50)
+  project_id             BigInt?
+  customer_id            BigInt?
+  contact_name           String              @db.VarChar(150)
+  email                  String?             @db.VarChar(150)
+  phone                  String?             @db.VarChar(50)
+  source_id              BigInt?
+  temperature            ProspectTemperature @default(COLD)
+  assigned_to            BigInt?
+  expected_decision_date DateTime?           @db.Date
+  opportunity_value      Decimal             @default(0) @db.Decimal(20, 2)
+  procurement_mode       String?             @db.VarChar(50)
+  probability_pct        Decimal             @default(0) @db.Decimal(5, 2)
+  status                 ProspectStatus      @default(NEW)
+  next_action            String?             @db.VarChar(255)
+  next_action_date       DateTime?           @db.Date
+  notes                  String?             @db.Text
+  converted_at           DateTime?
+  converted_by           BigInt?
+  lost_reason_id         BigInt?
+
+  // --- FIELD AUDIT MANDATORI ---
+  created_at             DateTime            @default(now())
+  updated_at             DateTime?           @updatedAt
+  deleted_at             DateTime?
+  created_by             BigInt
+  updated_by             BigInt?
+  deleted_by             BigInt?
+
+  // --- DEFINISI RELASI MASTER DATA ---
+  project                Project?            @relation(fields: [project_id], references: [id])
+  customer               Customer?           @relation(fields: [customer_id], references: [id])
+  assigned_user          User?               @relation("ProspectAssignedTo", fields: [assigned_to], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  converter              User?               @relation("ProspectConvertedBy", fields: [converted_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // --- DEFINISI RELASI AUDIT TRAIL ---
+  creator                User?               @relation("ProspectCreatedBy", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updater                User?               @relation("ProspectUpdatedBy", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deleter                User?               @relation("ProspectDeletedBy", fields: [deleted_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+// --- INVERSE RELATIONS ---
+  status_histories       ProspectStatusHistory[] 
+  // --- RELASI KE LEAD SOURCE ---
+  source    LeadSource? @relation(fields: [source_id], references: [id])
+  
+  @@map("prospects")
+}

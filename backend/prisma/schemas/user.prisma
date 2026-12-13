@@ -1,0 +1,69 @@
+model User {
+  id            BigInt    @id @default(autoincrement())
+  role_id       BigInt
+  email         String    @unique @db.VarChar(100)
+  password_hash String    @db.VarChar(255)
+  pin           String    @db.VarChar(255) // Disarankan VarChar(255) untuk menampung hasil bcrypt hash
+  name          String    @db.VarChar(100)
+  phone         String?   @db.VarChar(20)
+  is_active     IsActive  @default(Y)
+  last_login    DateTime?
+
+  // --- FIELD AUDIT MANDATORI ---
+  created_at    DateTime  @default(now())
+  updated_at    DateTime? @updatedAt
+  deleted_at    DateTime?
+  created_by    BigInt
+  updated_by    BigInt?
+  deleted_by    BigInt?
+
+  // --- DEFINISI RELASI ---
+  role          Role      @relation(fields: [role_id], references: [id])
+  creator       User?     @relation("UserCreatedBy", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updater       User?     @relation("UserUpdatedBy", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deleter       User?     @relation("UserDeletedBy", fields: [deleted_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // --- INVERSE RELATIONS ---
+  created_users User[]    @relation("UserCreatedBy")
+  updated_users User[]    @relation("UserUpdatedBy")
+  deleted_users User[]    @relation("UserDeletedBy")
+
+  // relasi project categori
+  created_project_categories ProjectCategory[] @relation("ProjectCategoryCreatedBy")
+  updated_project_categories ProjectCategory[] @relation("ProjectCategoryUpdatedBy")
+  deleted_project_categories ProjectCategory[] @relation("ProjectCategoryDeletedBy")
+
+// --- INVERSE RELATIONS CUSTOMERS ---
+  created_customers Customer[] @relation("CustomerCreatedBy")
+  updated_customers Customer[] @relation("CustomerUpdatedBy")
+  deleted_customers Customer[] @relation("CustomerDeletedBy")
+
+  // --- INVERSE RELATIONS PROJECTS ---
+  created_projects Project[] @relation("ProjectCreatedBy")
+  updated_projects Project[] @relation("ProjectUpdatedBy")
+  deleted_projects Project[] @relation("ProjectDeletedBy")
+
+
+  // --- INVERSE RELATIONS PROSPECTS ---
+  assigned_prospects  Prospect[] @relation("ProspectAssignedTo")
+  converted_prospects Prospect[] @relation("ProspectConvertedBy")
+  created_prospects   Prospect[] @relation("ProspectCreatedBy")
+  updated_prospects   Prospect[] @relation("ProspectUpdatedBy")
+  deleted_prospects   Prospect[] @relation("ProspectDeletedBy")
+
+  // --- INVERSE RELATIONS PROSPECT STATUS HISTORIES ---
+  assigned_prospect_status_histories ProspectStatusHistory[] @relation("ProspectStatusHistoryAssignedTo")
+  created_prospect_status_histories  ProspectStatusHistory[] @relation("ProspectStatusHistoryCreatedBy")
+  updated_prospect_status_histories  ProspectStatusHistory[] @relation("ProspectStatusHistoryUpdatedBy")
+  deleted_prospect_status_histories  ProspectStatusHistory[] @relation("ProspectStatusHistoryDeletedBy")
+
+  // --- INVERSE RELATIONS LEAD SOURCES ---
+  created_lead_sources LeadSource[] @relation("LeadSourceCreatedBy")
+  updated_lead_sources LeadSource[] @relation("LeadSourceUpdatedBy")
+  deleted_lead_sources LeadSource[] @relation("LeadSourceDeletedBy")
+
+  // --- INVERSE RELATIONS AUDIT LOGS ---
+  audit_logs AuditLog[] @relation("AuditLogUser")
+
+  @@map("users")
+} 

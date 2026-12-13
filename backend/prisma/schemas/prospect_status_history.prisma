@@ -1,0 +1,27 @@
+model ProspectStatusHistory {
+  id            BigInt         @id @default(autoincrement())
+  prospect_id   BigInt
+  status        ProspectStatus
+  activity_date DateTime       @default(now())
+  assigned_to   BigInt?
+  note          String?        @db.Text
+
+  // --- FIELD AUDIT MANDATORI ---
+  created_at    DateTime       @default(now())
+  updated_at    DateTime?      @updatedAt
+  deleted_at    DateTime?
+  created_by    BigInt
+  updated_by    BigInt?
+  deleted_by    BigInt?
+
+  // --- DEFINISI RELASI MASTER DATA ---
+  prospect      Prospect       @relation(fields: [prospect_id], references: [id], onDelete: Cascade)
+  assigned_user User?          @relation("ProspectStatusHistoryAssignedTo", fields: [assigned_to], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // --- DEFINISI RELASI AUDIT TRAIL ---
+  creator       User?          @relation("ProspectStatusHistoryCreatedBy", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updater       User?          @relation("ProspectStatusHistoryUpdatedBy", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deleter       User?          @relation("ProspectStatusHistoryDeletedBy", fields: [deleted_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("prospect_status_histories")
+}

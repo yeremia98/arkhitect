@@ -1,0 +1,22 @@
+1. Daftar Package Dependencies (package.json)
+Core & Feature Packages:
+
+Dokumentasi API (Swagger): @nestjs/swagger, swagger-ui-express
+
+Queue & Background Jobs: @nestjs/bullmq, bullmq
+
+WebSocket / Real-time: @nestjs/websockets, @nestjs/platform-socket.io, socket.io
+
+Autentikasi & JWT: @nestjs/passport, passport, passport-jwt, @nestjs/jwt
+
+Environment Config: @nestjs/config, dotenv
+
+Database & Driver (Prisma v7): @prisma/client, @prisma/adapter-pg, pg
+
+Development Dependencies:
+
+prisma
+
+@types/passport-jwt
+
+@types/pg

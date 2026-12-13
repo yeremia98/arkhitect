@@ -1,0 +1,27 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["prismaSchemaFolder"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum IsActive {
+  Y
+  N
+}
+enum ProspectTemperature {
+  COLD
+  WARM
+  HOT
+}
+
+enum ProspectStatus {
+  NEW
+  FOLLOW_UP
+  SURVEY_SCHEDULED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
