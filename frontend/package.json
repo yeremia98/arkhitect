@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run codegen && next dev -p 3001",
-    "build": "npm run codegen && next build",
+    "dev": "next dev -p 3001",
+    "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "codegen": "orval"
+    "codegen": "orval",
+    "dev:with-codegen": "npm run codegen && next dev -p 3001",
+    "build:with-codegen": "npm run codegen && next build"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -53,5 +55,9 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.11"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.12.2": true
   }
 }
