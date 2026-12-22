@@ -17,6 +17,7 @@ Dokumentasi produk dan engineering untuk Arkhi ERP Kontraktor.
 - [UI/UX Standards](./10-UI-UX-STANDARDS.md)
 - [Backlog & Decision Register](./11-DECISION-REGISTER.md)
 - [Quality & Delivery Plan](./12-QUALITY-DELIVERY.md)
+- [Vercel Deployment & Troubleshooting](./19-VERCEL-DEPLOYMENT.md)
 
 ## Source-of-truth rules
 1. Prisma schema + migrations are the persistence contract.
