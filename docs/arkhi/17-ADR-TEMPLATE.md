@@ -1,0 +1,21 @@
+# Architecture Decision Record (ADR) Template
+
+- ADR ID:
+- Title:
+- Status: Proposed / Accepted / Rejected / Superseded
+- Date:
+- Owner / Approver:
+- Context:
+- Business and technical drivers:
+- Options considered:
+- Decision:
+- Rationale:
+- Security / privacy impact:
+- Data migration impact:
+- API / UI impact:
+- Reporting / accounting impact:
+- Operational impact:
+- Risks and mitigations:
+- Rollback / exit strategy:
+- Related documents:
+- Revision history:
